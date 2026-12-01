@@ -18,7 +18,8 @@
     "SERPAPI_API_KEY": { "description": "AI 도우미 항공권 검색 (선택)" }
   },
   // 처음 만들 때 한 번: 시스템 패키지(libgl1)와 파이썬 패키지 설치 (리눅스·3.12 는 torch CPU 판)
-  "updateContentCommand": "sudo apt-get update && sudo xargs apt-get install -y < packages.txt && pip install --user -r requirements.txt",
+  // 기본 이미지의 yarn 저장소는 서명 키가 없어 apt-get update 를 실패시키므로 지운다. apt 가 실패해도 파이썬 설치는 계속한다 (OpenCV 는 headless 판)
+  "updateContentCommand": "(sudo rm -f /etc/apt/sources.list.d/yarn.list; sudo apt-get update && sudo xargs apt-get install -y < packages.txt) || echo 'apt 설치 실패 (libgl1 없이 계속)'; pip install --user -r requirements.txt",
   // 켤 때마다: 비밀키 파일 만들고 앱 실행 (이미 돌고 있으면 그대로)
   "postStartCommand": "tr -d '\r' < .devcontainer/aero/start.sh | bash",
   "forwardPorts": [8501],
