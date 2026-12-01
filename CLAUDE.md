@@ -19,7 +19,7 @@
   - 재학습하면 `joblib.dump(..., compress=("zlib", 6))`로 저장해야 한다. RandomForest가 압축 없이 97MB라 GitHub 100MB 한도에 걸린다.
   - 실시간 지도는 각자 `.streamlit/secrets.toml`에 OpenSky 키를 넣어야 나온다. 키는 절대 커밋하지 않는다.
   - 팀원 PR을 합친 뒤에는 `python -m ldh.tests.test_fresh_clone`으로 확인한다. git 파일만으로 모든 화면을 열어 오류, "파일 없음" 안내, 100MB 넘는 파일을 찾는다. 커밋 전이면 `--include-new`를 붙인다.
-- 팀원 JhonOh(ojh) 작업은 `ojh/`이고 배치는 JhonOh가 정한다(PR #6): `live_app.py`(실시간 항공기 화면)와 탭 파일, `fetch_*.py`, `data_collector.py`, `check_airport_data.py`가 `ojh/` 바로 아래, `models/`(train.py, train2.py, saved), `data/`. 팀원 파일은 옮기거나 이름을 바꾸지 않는다(다음 PR과 충돌). 루트 `app.py`는 JhonOh가 PR #9에서 통합 앱 AERO INSIGHT(상단·사이드 그룹 메뉴, 디자인 CSS)로 바꿨다. `ojh/`를 import 경로에 넣고, ojh 화면은 `ojh/views/`의 래퍼(실시간 지도·교통량 예측·공항 수요 예측)로 연다. ldh 카테고리는 `META["group"]`에 맞는 메뉴 그룹에 자동으로 붙는다. app.py 화면 구성은 JhonOh 쪽을 기준으로 한다.
+- 팀원 JhonOh(ojh) 작업은 `ojh/`이고 배치는 JhonOh가 정한다(PR #6): `live_app.py`(실시간 항공기 화면)와 탭 파일, `fetch_*.py`, `data_collector.py`, `check_airport_data.py`가 `ojh/` 바로 아래, `models/`(train.py, train2.py, saved), `data/`. 팀원 파일은 옮기거나 이름을 바꾸지 않는다(다음 PR과 충돌). 루트 `app.py`는 JhonOh가 PR #9에서 통합 앱 4IR AIR4(2026-12-01 AERO INSIGHT 에서 이름 변경, 상단·사이드 그룹 메뉴, 디자인 CSS)로 바꿨다. `ojh/`를 import 경로에 넣고, ojh 화면은 `ojh/views/`의 래퍼(실시간 지도·교통량 예측·공항 수요 예측)로 연다. ldh 카테고리는 `META["group"]`에 맞는 메뉴 그룹에 자동으로 붙는다. app.py 화면 구성은 JhonOh 쪽을 기준으로 한다.
 - 데이터 폴더(대부분 git 제외, 화면용 결과만 예외):
   - `ldh/datasets/` 내 입력 자료: `raw/bts_zip`(BTS 원본 zip), `raw/reference`(받은 참고 자료, 재배포 제한 있음), `raw/icn_live`(인천 수집),
     `processed/bts_parquet`(prepare_data 결과, 2020년 이후), `processed/cache`(학습용 캐시)
